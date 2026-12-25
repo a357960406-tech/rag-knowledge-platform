@@ -1,0 +1,14 @@
+.DS_Store
+.env
+backend/.env
+backend/.venv/
+backend/data/
+backend/*.db
+backend/.pytest_cache/
+backend/**/__pycache__/
+frontend-prototype/.env.local
+frontend-prototype/node_modules/
+frontend-prototype/dist/
+frontend-prototype/*.tsbuildinfo
+frontend-prototype/vite.config.js
+frontend-prototype/vite.config.d.ts

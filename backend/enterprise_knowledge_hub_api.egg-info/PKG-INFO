@@ -1,0 +1,22 @@
+Metadata-Version: 2.4
+Name: enterprise-knowledge-hub-api
+Version: 0.1.0
+Summary: Enterprise knowledge base platform API
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Requires-Dist: alembic<2,>=1.14
+Requires-Dist: cryptography<51,>=44
+Requires-Dist: fastapi<1,>=0.115
+Requires-Dist: openpyxl<4,>=3.1
+Requires-Dist: psycopg[binary]<4,>=3.2
+Requires-Dist: pydantic-settings<3,>=2.7
+Requires-Dist: pymupdf<2,>=1.25
+Requires-Dist: pypdf<7,>=5
+Requires-Dist: python-docx<2,>=1.1
+Requires-Dist: python-multipart<1,>=0.0.20
+Requires-Dist: sqlalchemy<3,>=2.0
+Requires-Dist: uvicorn[standard]<1,>=0.34
+Provides-Extra: test
+Requires-Dist: httpx<1,>=0.28; extra == "test"
+Requires-Dist: pytest<10,>=8; extra == "test"
+Requires-Dist: pytest-cov<8,>=6; extra == "test"

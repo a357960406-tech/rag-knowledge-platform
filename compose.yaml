@@ -1,0 +1,66 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: knowledge_hub
+      POSTGRES_USER: knowledge_hub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-knowledge-hub-dev}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U knowledge_hub -d knowledge_hub"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --maxmemory-policy noeviction
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.15.5
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./backend
+    environment:
+      KH_ENVIRONMENT: production
+      KH_DATABASE_URL: postgresql+psycopg://knowledge_hub:${POSTGRES_PASSWORD:-knowledge-hub-dev}@db:5432/knowledge_hub
+      KH_SECRET_KEY: ${KH_SECRET_KEY:-replace-this-before-production}
+      KH_STORAGE_ROOT: /data/storage
+      KH_MAX_UPLOAD_MB: 50
+      KH_AUTO_CREATE_TABLES: "false"
+      KH_SEED_DEMO: ${KH_SEED_DEMO:-false}
+      KH_CORS_ORIGINS: '["http://localhost"]'
+    volumes:
+      - document_storage:/data/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./frontend-prototype
+      args:
+        VITE_API_BASE_URL: /api/v1
+        VITE_API_MODE: real
+        VITE_API_FALLBACK_TO_MOCK: "false"
+    ports:
+      - "${WEB_PORT:-80}:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+  qdrant_data:
+  document_storage:

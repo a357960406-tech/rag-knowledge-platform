@@ -1,0 +1,15 @@
+# Model transport and optional LangChain composition
+httpx>=0.28,<1
+langchain-core>=1.0,<2
+
+# Native document parsers
+pypdf>=6,<7
+python-docx>=1.2,<2
+openpyxl>=3.1,<4
+Pillow>=11,<13
+
+# High-fidelity PDF layout/table parsing. Local OCR stays disabled; scanned
+# pages and images are routed to the configured cloud OcrModel.
+docling>=2.58,<3
+PyMuPDF>=1.25,<2
+pdfplumber>=0.11,<1

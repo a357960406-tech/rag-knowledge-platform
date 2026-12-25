@@ -1,0 +1,17 @@
+alembic<2,>=1.14
+cryptography<51,>=44
+fastapi<1,>=0.115
+openpyxl<4,>=3.1
+psycopg[binary]<4,>=3.2
+pydantic-settings<3,>=2.7
+pymupdf<2,>=1.25
+pypdf<7,>=5
+python-docx<2,>=1.1
+python-multipart<1,>=0.0.20
+sqlalchemy<3,>=2.0
+uvicorn[standard]<1,>=0.34
+
+[test]
+httpx<1,>=0.28
+pytest<10,>=8
+pytest-cov<8,>=6
