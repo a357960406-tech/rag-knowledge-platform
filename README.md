@@ -1,10 +1,12 @@
-<p align="center"><img src="./assets/brand-bulb.svg" width="80" height="80" alt="知汇灯泡图标"></p>
+<div align="center">
+  <p><img src="./assets/brand-bulb.svg" width="112" height="112" alt="知汇灯泡图标"></p>
+  <h1>知汇 · 企业知识库中台 1.0</h1>
+  <p><strong>文档导入 → 智能分段 → 知识检索 → Agent 问答 → 来源核验</strong></p>
+  <p>面向企业内网的 RAG 知识中台，支持知识库构建、检索测试、应用调试与运行观测。</p>
+  <p><a href="https://a357960406-tech.github.io/rag-knowledge-platform/">在线体验</a> · <a href="https://github.com/a357960406-tech/rag-knowledge-platform">项目仓库</a></p>
+</div>
 
-# 知汇 · 企业知识库中台 1.0
-
-这是一个面向企业内网的通用知识库中台，已经打通“模型配置 → 创建知识库 → 导入文件 → 解析与分段 → 检索测试 → 在线问答 → 来源核验 → 运行日志”的主流程。1.0 不包含登录系统，界面提供管理员、知识库管理人员和使用者三种体验角色，所有角色共享知识库。
-
-前端演示：[在线体验](https://a357960406-tech.github.io/rag-knowledge-platform/) · [项目仓库](https://github.com/a357960406-tech/rag-knowledge-platform)
+1.0 支持模型配置、创建知识库、导入文件、解析与分段、检索测试、在线问答、来源核验和运行日志。当前不包含登录系统，界面提供管理员、知识库管理人员和使用者三种体验角色，所有角色共享知识库。
 
 ## 当前能力
 
