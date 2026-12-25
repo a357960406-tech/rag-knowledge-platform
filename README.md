@@ -1,5 +1,5 @@
 <div align="center">
-  <p><img src="./assets/brand-bulb.svg" width="112" height="112" alt="知汇灯泡图标"></p>
+  <p><img src="./assets/brand-bulb.svg" width="72" height="72" alt="知汇灯泡图标"></p>
   <h1>知汇 · 企业知识库中台 1.0</h1>
   <p><strong>文档导入 → 智能分段 → 知识检索 → Agent 问答 → 来源核验</strong></p>
   <p>面向企业内网的 RAG 知识中台，支持知识库构建、检索测试、应用调试与运行观测。</p>
