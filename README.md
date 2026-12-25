@@ -2,6 +2,8 @@
 
 这是一个面向企业内网的通用知识库中台，已经打通“模型配置 → 创建知识库 → 导入文件 → 解析与分段 → 检索测试 → 在线问答 → 来源核验 → 运行日志”的主流程。1.0 不包含登录系统，界面提供管理员、知识库管理人员和使用者三种体验角色，所有角色共享知识库。
 
+前端演示：[在线体验](https://a357960406-tech.github.io/rag-knowledge-platform/) · [项目仓库](https://github.com/a357960406-tech/rag-knowledge-platform)
+
 ## 当前能力
 
 - 支持 PDF、DOCX、Markdown、TXT、XLSX、CSV、PNG、JPG/JPEG、WebP。
